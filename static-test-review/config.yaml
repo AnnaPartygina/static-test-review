@@ -1,0 +1,26 @@
+# Component name (as written in the story's solution description) -> local repo.
+#
+# collect_changes.py finds the story's commits with `git log --grep` on the
+# remote branch, using whatever credentials the repo already uses (SSH keys,
+# credential helper). Only the components listed in the story are fetched.
+
+# Applied to every component unless the component sets its own value.
+defaults:
+  # Folder holding the repos; a component without a `path` is <repos>/<name>.
+  repos: ~/Repos
+  # Branch the stories are merged to. Repos without a develop branch set
+  # their own `branch` below.
+  branch: develop
+  # Git remote to fetch from.
+  remote: origin
+
+# Per component, optional: path, branch, remote (override the defaults above).
+components:
+  # Examples: replace with your own components.
+  backend-api:
+  web-ui:
+  db-schema:
+  reporting-service:
+    path: ~/work/reporting          # repo outside the default folder
+  system-tests:
+    branch: main                    # repo that merges to main
